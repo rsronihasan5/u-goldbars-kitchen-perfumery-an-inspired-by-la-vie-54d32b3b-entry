@@ -19,6 +19,37 @@ MAKEFUN_OUTPUT_DIR=/tmp/out python3 main.py
 
 Python 3 standard library only. The script asserts the character gate before writing and never removes the output directory.
 
+## Validation
+
+`main.py` checks more than the character gate before writing anything:
+
+- the entry is a non-empty string of 1–800 characters (778 as shipped);
+- every structural marker the brief requires is present — the
+  inspired-by disclaimer, the 10 ml batch, the 20% dilution, the
+  14-day maceration, the one-note-per-batch rule, and the safety line;
+- each of the five public notes appears with its weighed gram amount,
+  so the recipe cannot silently degrade into a bare list of notes;
+- the batch maths is re-derived at run time: the oils total 2.0 g,
+  oils plus 8.0 g of alcohol total 10.0 g, and 2.0/10.0 is exactly
+  the stated 20% dilution;
+- after writing, `entry.txt` is read back and compared with the
+  validated text, so a truncated or re-encoded write fails loudly.
+
+The output directory (`$MAKEFUN_OUTPUT_DIR`, default `/output`) is
+created if missing and never removed. Running against a fresh
+directory and against an already-populated one produces byte-identical
+`entry.txt` files (786 bytes in UTF-8), and unrelated files already in
+the directory are left untouched.
+
+## Revision note
+
+This revision expanded the script's documentation (approach, scoring
+summary, and output contract), split validation, output-directory
+resolution, and writing into separate functions, added the run-time
+batch-maths checks, and added the read-back comparison above. The
+entry text itself is unchanged, character for character, from the
+version that won the candidate judging in `CANDIDATES.md`.
+
 ## License
 
 MIT — see `LICENSE`.
